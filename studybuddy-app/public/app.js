@@ -49,7 +49,6 @@
   async function checkAnswer(problemText, userAnswer) {
     return apiPost('/api/check-answer', { problemText, userAnswer });
   }
-
   // ---------- stats & achievements ----------
   function computeStats() {
     const solved = state.questions.filter(q => q.solved !== false);
@@ -71,7 +70,6 @@
     }
     return { totalSolved, d3Count, d3LE2, d3Eq1, d3Eq0, unlocked, stage };
   }
-
   const STAGE_REQS = {
     Bronze: { label: 'Solve 5 questions at Difficulty 3.', check: s => [['Difficulty-3 solved: ' + s.d3Count + '/5', s.d3Count >= 5]] },
     Silver: { label: 'Solve 15 total + at least 3 Diff-3 questions using \u22642 hints.', check: s => [['Total solved: ' + s.totalSolved + '/15', s.totalSolved >= 15], ['Diff-3 with \u22642 hints: ' + s.d3LE2 + '/3', s.d3LE2 >= 3]] },
@@ -107,7 +105,6 @@
     } else {
       progressHtml = '<p style="font-size:13px;color:#5b5442;margin:14px 0 4px;">\uD83C\uDFC6 You\'ve reached the top stage \u2014 Master. Keep solving to stay sharp!</p>';
     }
-
     root.innerHTML =
       '<div class="sb-card">' +
         '<p class="sb-eyebrow">Your Progress</p>' +
