@@ -8,7 +8,6 @@ chrome.runtime.onInstalled.addListener(() => {
     contexts: ['selection']
   });
 });
-
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId === 'studybuddy-ask-hint' && info.selectionText) {
     const payload = {
