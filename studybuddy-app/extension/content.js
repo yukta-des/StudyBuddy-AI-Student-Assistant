@@ -39,7 +39,6 @@ function extractPageContext() {
     const hrEl = document.querySelector('.problem-description') || document.querySelector('.challenge-body-html');
     if (hrEl) problemText = hrEl.innerText.trim();
   }
-
   // GeeksforGeeks
   if (!problemText) {
     const gfgEl = document.querySelector('.problem-statement') || document.querySelector('.entry-content');
@@ -56,7 +55,6 @@ function extractPageContext() {
     const cfEl = document.querySelector('.problem-statement');
     if (cfEl) problemText = cfEl.innerText.trim();
   }
-
   // Generic fallback: look for main or article text, truncated if needed
   if (!problemText) {
     const mainEl = document.querySelector('main') || document.querySelector('article') || document.body;
